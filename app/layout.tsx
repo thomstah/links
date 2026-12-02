@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Silkscreen } from 'next/font/google';
 import './globals.css';
+import { VisitBeacon } from '../components/VisitBeacon';
 
 const silkscreen = Silkscreen({
   subsets: ['latin'],
@@ -16,7 +17,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={silkscreen.variable}>{children}</body>
+      <body className={silkscreen.variable}>
+        {children}
+        <VisitBeacon />
+      </body>
     </html>
   );
 }
